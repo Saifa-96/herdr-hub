@@ -1,0 +1,3 @@
+# Shared, portable Codex configuration overlay (selected via `codex --profile hub` or `-p hub`).
+# Use top-level config keys here (do not nest under `[profiles.hub]`).
+# Machine-local state (e.g. `[projects."..."]`, Herdr hooks, Desktop paths) stays in git-ignored `config.toml`.

@@ -1,0 +1,47 @@
+# Whitelist mode: ignore everything by default so runtime state, auth,
+# caches, SQLite DBs, and machine-local Herdr hooks stay out of Git.
+*
+
+# Root files
+!.gitignore
+!README.md
+
+# Scripts (macOS/Linux & Windows)
+!scripts/
+!scripts/**
+
+# Shared cross-agent resources
+!shared/
+!shared/skills/
+!shared/skills/**
+
+# Agent roots
+!agents/
+
+# Pi managed files (PI_CODING_AGENT_DIR)
+!agents/pi/
+!agents/pi/AGENTS.md
+!agents/pi/package.json
+!agents/pi/pnpm-lock.yaml
+!agents/pi/settings.json
+!agents/pi/skills-lock.json
+!agents/pi/mcp.json.example
+!agents/pi/skills/
+!agents/pi/skills/**
+!agents/pi/.agents/
+!agents/pi/.agents/**
+!agents/pi/extensions/
+!agents/pi/extensions/**
+agents/pi/extensions/*/logs/
+
+# Codex managed files (CODEX_HOME)
+!agents/codex/
+!agents/codex/AGENTS.md
+!agents/codex/hub.config.toml
+!agents/codex/skills/
+!agents/codex/skills/**
+# Codex built-in system skills
+agents/codex/skills/.system/
+
+# OS junk
+.DS_Store

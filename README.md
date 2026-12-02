@@ -1,0 +1,74 @@
+# Herdr Hub
+
+A portable configuration repository for Herdr and multi-agent workflows (Pi / Codex). Uses a **whitelist `.gitignore`** so only managed configurations, skills, and extensions are tracked in Git—automatically isolating auth credentials, session histories, caches, and machine-local paths.
+
+## Directory Structure
+
+```text
+herdr-hub/
+├── .gitignore              # Whitelist mode (* + !managed paths)
+├── scripts/
+│   ├── env.sh              # macOS/Linux environment variable entrypoint
+│   ├── setup.sh            # macOS/Linux idempotent bootstrap script
+│   └── setup.ps1           # Windows PowerShell bootstrap script (persists User env vars)
+├── shared/
+│   └── skills/             # Shared cross-agent skills directory
+└── agents/
+    ├── pi/                 # PI_CODING_AGENT_DIR
+    │   ├── AGENTS.md
+    │   ├── settings.json
+    │   ├── extensions/
+    │   └── skills/
+    └── codex/              # CODEX_HOME
+        ├── AGENTS.md
+        ├── hub.config.toml # Portable shared config overlay (codex -p hub)
+        └── skills/
+```
+
+## Quick Start
+
+### 1. Prerequisites
+
+- Install the agent CLIs you use (e.g. `pi`, `codex`).
+- On Windows, Pi requires [Git for Windows](https://git-scm.com/download/win) (Pi executes shell commands via Git Bash).
+
+### 2. Bootstrap Environment
+
+#### macOS / Linux (zsh / bash)
+
+1. Add the following line to your `~/.zshrc` (or `~/.bashrc`), adjusting the path to your local clone:
+
+```bash
+source "$HOME/Documents/Workspace/herdr-hub/scripts/env.sh"
+```
+
+2. Reload your shell (`source ~/.zshrc`) and run the setup script:
+
+```bash
+./scripts/setup.sh
+```
+
+#### Windows (PowerShell)
+
+Run a single command from the repository root (persists User-level environment variables and initializes installed tools):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
+```
+
+Reopen your terminal afterwards so new shell sessions pick up the updated User environment variables.
+
+Both setup scripts automatically skip any CLI not installed on the current machine and only configure available tools:
+- **Pi**: Runs `pnpm install` if `package.json` exists, and runs `pi update` if `settings.json` exists.
+
+### 3. Authenticate & Run
+
+- Sign in within each agent CLI (credential files such as `auth.json` are stored in their respective directories and ignored by `.gitignore`).
+
+## Conventions
+
+- **Track portable files only**: When adding new file types that should be version-controlled, explicitly allow them with `!` in `.gitignore`.
+- **Codex config layering (`hub.config.toml` vs `config.toml`)**:
+  - `agents/codex/config.toml` stays machine-local and is ignored by `.gitignore`; it holds local state written by the Codex CLI such as `[projects."..."]` trust entries, hooks, and desktop paths.
+  - Shared portable settings belong in `agents/codex/hub.config.toml` (using top-level keys without a `[profiles.hub]` wrapper). Launch Codex manually with `codex -p hub`, or let Pi pass `-- -p hub` when delegating workers.
+- **Codex Desktop app note**: macOS GUI applications do not read `CODEX_HOME` from `~/.zshrc` by default. To share the same directory between the desktop app and CLI, symlink `~/.codex` to `agents/codex` if needed.
