@@ -23,7 +23,6 @@ herdr-hub/
     │   └── skills/
     └── codex/              # CODEX_HOME
         ├── AGENTS.md
-        ├── hub.config.toml # Portable shared config overlay (codex -p hub)
         └── skills/
 ```
 
@@ -92,7 +91,6 @@ On macOS, GUI launches do not necessarily inherit variables from shell startup f
 ## Conventions
 
 - **Track portable files only**: When adding new file types that should be version-controlled, explicitly allow them with `!` in `.gitignore`.
-- **Codex config layering (`hub.config.toml` vs `config.toml`)**:
-  - `agents/codex/config.toml` stays machine-local and is ignored by `.gitignore`; it holds local state written by the Codex CLI such as `[projects."..."]` trust entries, hooks, and desktop paths.
-  - Shared portable settings belong in `agents/codex/hub.config.toml` (using top-level keys without a `[profiles.hub]` wrapper). Launch Codex manually with `codex -p hub`, or let Pi pass `-- -p hub` when delegating workers.
+- **Codex configuration**: `agents/codex/config.toml` stays machine-local and is ignored by Git. Codex uses `CODEX_HOME` directly; no custom profile is required. Track instructions, custom skills and the plugin manifest instead of runtime state or trust records.
+- **Codex in Herdr**: Launch with `codex --no-daemon`, without a profile argument. This keeps commands associated with the correct Herdr terminal.
 - **Codex Desktop app note**: macOS GUI applications do not read `CODEX_HOME` from `~/.zshrc` by default. To share the same directory between the desktop app and CLI, symlink `~/.codex` to `agents/codex` if needed.

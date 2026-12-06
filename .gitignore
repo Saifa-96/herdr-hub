@@ -51,7 +51,6 @@ agents/pi/extensions/pi-permission-system/config.local.json
 # Codex managed files (CODEX_HOME)
 !agents/codex/
 !agents/codex/AGENTS.md
-!agents/codex/hub.config.toml
 !agents/codex/skills/
 !agents/codex/skills/**
 # Codex built-in system skills
