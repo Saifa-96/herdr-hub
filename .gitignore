@@ -17,7 +17,8 @@
 
 # Herdr App home: keep generated resources and runtime state local.
 !herdr-app/
-!herdr-app/.gitkeep
+!herdr-app/keys.json
+!herdr-app/AGENTS.local.md
 
 # Agent roots
 !agents/
