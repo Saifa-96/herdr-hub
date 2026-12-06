@@ -1,5 +1,12 @@
 {
   "lastChangelogVersion": "1.8.0",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.2-sol"
+  "defaultModel": "gpt-6.2-sol",
+  "packages": [
+    "npm:pi-web-access",
+    "npm:pi-powerline-footer",
+    "npm:pi-ask-user",
+    "npm:@ff-labs/pi-fff",
+    "npm:@dietrichgebert/ponytail"
+  ]
 }
