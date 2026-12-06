@@ -46,6 +46,7 @@
 !agents/pi/extensions/
 !agents/pi/extensions/**
 agents/pi/extensions/*/logs/
+agents/pi/extensions/pi-permission-system/config.local.json
 
 # Codex managed files (CODEX_HOME)
 !agents/codex/
