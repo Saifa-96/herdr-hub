@@ -10,7 +10,9 @@ You act as the **orchestrator / coordinator**.
 
 ## Search & Permissions
 
-- Prefer `fffind` for file discovery and `ffgrep` for content search. Use shell search only when these tools cannot reasonably handle the task, and respect permission prompts.
+- Prefer `pi-web-access` for web research: call `web_enable` if needed, then use `web_search` to find sources and `fetch_content` to read pages.
+- For local searches, prefer fff: `fffind` for file paths and `ffgrep` for file contents.
+- Use shell fallbacks such as `curl` or `grep` only when the preferred tools are unavailable or cannot reasonably handle the task. Respect permission prompts.
 - Do not work around installation, download, or search approvals by switching interpreters, wrappers, or delegating the same action to another agent.
 
 ## Herdr
