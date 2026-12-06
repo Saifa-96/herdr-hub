@@ -37,6 +37,7 @@
 !agents/pi/package.json
 !agents/pi/pnpm-lock.yaml
 !agents/pi/settings.json
+!agents/pi/models.json
 !agents/pi/skills-lock.json
 !agents/pi/mcp.json.example
 !agents/pi/skills/

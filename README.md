@@ -19,6 +19,7 @@ herdr-hub/
     ├── pi/                 # PI_CODING_AGENT_DIR
     │   ├── AGENTS.md
     │   ├── settings.json
+    │   ├── models.json
     │   ├── extensions/
     │   └── skills/
     └── codex/              # CODEX_HOME
@@ -65,6 +66,12 @@ Both setup scripts automatically skip any CLI not installed on the current machi
 ### 3. Authenticate & Run
 
 - Sign in within each agent CLI (credential files such as `auth.json` are stored in their respective directories and ignored by `.gitignore`).
+
+## Pi Context Window
+
+Pi defaults to `openai-codex/gpt-6.2-astra`. `agents/pi/models.json` sets all 10 currently available GPT models on that provider (5.6, 6, 6.1, and 6.2 families) to a 1,000,000-token context window. Matching per-model compaction settings in `settings.json` reserve 128,000 tokens, triggering automatic compaction above about 872,000 tokens to leave headroom below their documented API input limit of 922,000 tokens. Other providers retain their defaults. Overrides use exact model IDs; newly released models need entries in both files.
+
+These are local budget overrides, not a guarantee that the ChatGPT/Codex endpoint accepts the API's full window. Long-context requests can consume more quota. Restart Pi after changing these files; verify with `pi --list-models gpt`. New sessions use Astra; resumed sessions retain their saved model unless changed with `/model`. Keep credentials in ignored `auth.json`, not the tracked `models.json`.
 
 ## Sync Agents
 
