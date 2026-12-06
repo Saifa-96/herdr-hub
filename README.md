@@ -11,6 +11,7 @@ herdr-hub/
 │   ├── env.sh              # macOS/Linux environment variable entrypoint
 │   ├── setup.sh            # macOS/Linux idempotent bootstrap script
 │   └── setup.ps1           # Windows PowerShell bootstrap script (persists User env vars)
+├── sync/                   # Standalone Codex plugin manifest and Node.js sync command
 ├── herdr-app/              # HERDR_APP_HOME (generated files and state stay local)
 ├── shared/
 │   └── skills/             # Shared cross-agent skills directory
@@ -65,6 +66,20 @@ Both setup scripts automatically skip any CLI not installed on the current machi
 ### 3. Authenticate & Run
 
 - Sign in within each agent CLI (credential files such as `auth.json` are stored in their respective directories and ignored by `.gitignore`).
+
+## Sync Agents
+
+With Node.js 20+, pnpm, Git, Pi and Codex installed, run from the repository root:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm sync --dry-run
+pnpm sync
+```
+
+After installing or removing plugins with Codex, run `pnpm sync:import --dry-run` to preview the local inventory, then `pnpm sync:import` to replace the YAML with it (including disabled user plugins, excluding official defaults). The previous YAML is backed up locally.
+
+Edit `sync/plugins.yaml` to declare Codex marketplaces and plugins. Codex sync only installs missing items; it does not upgrade or remove existing plugins or grant hook trust. After Codex succeeds, sync runs `pi update --all`, updating Pi itself and its packages using `PI_CODING_AGENT_DIR` (or this repository's `agents/pi/`). Pi settings and package declarations remain in `settings.json`; `--dry-run` does not update Pi. See [sync/README.md](sync/README.md) for behavior and tests.
 
 ## Herdr App Home
 

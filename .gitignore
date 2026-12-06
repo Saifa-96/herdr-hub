@@ -5,10 +5,18 @@
 # Root files
 !.gitignore
 !README.md
+!package.json
+!pnpm-lock.yaml
 
 # Scripts (macOS/Linux & Windows)
 !scripts/
 !scripts/**
+
+# Standalone plugin sync (dependencies stay local)
+!sync/
+!sync/*.js
+!sync/plugins.yaml
+!sync/README.md
 
 # Shared cross-agent resources
 !shared/

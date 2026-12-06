@@ -1,0 +1,7 @@
+codex:
+  marketplaces:
+    ponytail:
+      source: https://github.com/DietrichGebert/ponytail.git
+
+  plugins:
+    - ponytail@ponytail
