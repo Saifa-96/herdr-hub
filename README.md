@@ -11,6 +11,7 @@ herdr-hub/
 │   ├── env.sh              # macOS/Linux environment variable entrypoint
 │   ├── setup.sh            # macOS/Linux idempotent bootstrap script
 │   └── setup.ps1           # Windows PowerShell bootstrap script (persists User env vars)
+├── herdr-app/              # HERDR_APP_HOME (generated files and state stay local)
 ├── shared/
 │   └── skills/             # Shared cross-agent skills directory
 └── agents/
@@ -56,7 +57,7 @@ Run a single command from the repository root (persists User-level environment v
 powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 ```
 
-Reopen your terminal afterwards so new shell sessions pick up the updated User environment variables.
+Reopen your terminal afterwards so new shell sessions pick up the updated User environment variables. Restart Herdr App from that refreshed environment to use `HERDR_APP_HOME`.
 
 Both setup scripts automatically skip any CLI not installed on the current machine and only configure available tools:
 - **Pi**: Runs `pnpm install` if `package.json` exists, and runs `pi update` if `settings.json` exists.
@@ -64,6 +65,14 @@ Both setup scripts automatically skip any CLI not installed on the current machi
 ### 3. Authenticate & Run
 
 - Sign in within each agent CLI (credential files such as `auth.json` are stored in their respective directories and ignored by `.gitignore`).
+
+## Herdr App Home
+
+The scripts set `HERDR_APP_HOME` to this repository's `herdr-app/` directory. Herdr App initializes its resources there when launched with this environment; the scripts do not install or launch the app, migrate the previous home, or change herdr-core's data directory.
+
+For an existing installation, keep the previous `~/.config/herdr-app` directory until the new home is verified. Read the generated guide at `$HERDR_APP_HOME/AGENTS.md` (PowerShell: `$env:HERDR_APP_HOME\AGENTS.md`). Generated guides, built-in resources and runtime state are ignored by Git; explicitly whitelist any portable custom configuration you later want to share.
+
+On macOS, GUI launches do not necessarily inherit variables from shell startup files. Launch Herdr App from a shell that has sourced `scripts/env.sh`, or configure its launcher environment separately.
 
 ## Conventions
 

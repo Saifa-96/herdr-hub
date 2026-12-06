@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=./env.sh
 source "$SCRIPT_DIR/env.sh"
 
-mkdir -p "$PI_CODING_AGENT_DIR" "$CODEX_HOME"
+mkdir -p "$PI_CODING_AGENT_DIR" "$CODEX_HOME" "$HERDR_APP_HOME"
 
 # --- Pi ---
 if command -v pi >/dev/null 2>&1; then

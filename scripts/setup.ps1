@@ -5,7 +5,7 @@ $ErrorActionPreference = "Stop"
 
 $HubDir = Split-Path -Parent $PSScriptRoot
 $EnvVars = [ordered]@{
-  HERDR_HUB_DIR       = $HubDir
+  HERDR_APP_HOME     = Join-Path $HubDir "herdr-app"
   PI_CODING_AGENT_DIR = Join-Path $HubDir "agents\pi"
   CODEX_HOME          = Join-Path $HubDir "agents\codex"
 }
@@ -18,7 +18,8 @@ foreach ($entry in $EnvVars.GetEnumerator()) {
 
 $PiDir = $EnvVars["PI_CODING_AGENT_DIR"]
 $CodexDir = $EnvVars["CODEX_HOME"]
-New-Item -ItemType Directory -Force -Path $PiDir, $CodexDir | Out-Null
+$HerdrAppDir = $EnvVars["HERDR_APP_HOME"]
+New-Item -ItemType Directory -Force -Path $PiDir, $CodexDir, $HerdrAppDir | Out-Null
 
 function Invoke-Checked {
   param(
@@ -54,4 +55,4 @@ if (Get-Command pi -ErrorAction SilentlyContinue) {
   Write-Host "[pi] skipped (not found on PATH)"
 }
 
-Write-Host "Done. Reopen your terminal so new shells pick up the updated User environment variables."
+Write-Host "Done. Reopen your terminal and restart Herdr App from the refreshed environment to use the updated User environment variables."

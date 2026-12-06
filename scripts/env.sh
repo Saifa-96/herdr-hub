@@ -10,8 +10,9 @@ else
   _HERDR_HUB_SCRIPT="$0"
 fi
 
-export HERDR_HUB_DIR="$(cd "$(dirname "$_HERDR_HUB_SCRIPT")/.." && pwd)"
-export PI_CODING_AGENT_DIR="$HERDR_HUB_DIR/agents/pi"
-export CODEX_HOME="$HERDR_HUB_DIR/agents/codex"
+_HERDR_HUB_ROOT="$(cd "$(dirname "$_HERDR_HUB_SCRIPT")/.." && pwd)"
+export HERDR_APP_HOME="$_HERDR_HUB_ROOT/herdr-app"
+export PI_CODING_AGENT_DIR="$_HERDR_HUB_ROOT/agents/pi"
+export CODEX_HOME="$_HERDR_HUB_ROOT/agents/codex"
 
-unset _HERDR_HUB_SCRIPT
+unset _HERDR_HUB_SCRIPT _HERDR_HUB_ROOT

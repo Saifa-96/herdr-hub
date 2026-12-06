@@ -15,6 +15,10 @@
 !shared/skills/
 !shared/skills/**
 
+# Herdr App home: keep generated resources and runtime state local.
+!herdr-app/
+!herdr-app/.gitkeep
+
 # Agent roots
 !agents/
 
