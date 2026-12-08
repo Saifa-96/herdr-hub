@@ -4,6 +4,9 @@
 
 # Root files
 !.gitignore
+!AGENTS.md
+# Keep nested guides ignored unless their directory rules below allow them.
+/*/**/AGENTS.md
 !README.md
 !package.json
 !pnpm-lock.yaml
